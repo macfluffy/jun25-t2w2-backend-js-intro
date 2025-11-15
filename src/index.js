@@ -10,9 +10,6 @@ const app = express();
 app.use(express.json());
 //app.use(urlencoded({extended:true}));
 
-// Define the port number
-const port = 3000;
-
 app.get("/", (request, response) => {
     console.log("hello world!");
 });
@@ -61,7 +58,3 @@ app.post("/add-user", (request, response) => {
     });
 });
 
-// Configure the server to listen to the specified port
-app.listen(port, () => {
-    console.log("Example Express server started on port: ", port);
-});
