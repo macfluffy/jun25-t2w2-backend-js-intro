@@ -3,15 +3,23 @@ console.log("Hello from the backend");
 //Import the package
 const express = require("express");
 
+//Import the pokemon router
+const pokemonRoutes = require("../routes/pokemonRoutes");
+
 // Define the isntance of Express server
 const app = express();
 
 //Use the express.json() middlewqare to parse incoming JSON body
 app.use(express.json());
-//app.use(urlencoded({extended:true}));
+
+//Useful for HTML forms (POST/PUT/PATCH)
+app.use(express.urlencoded({extended:true}));
+app.use("/pokemonRoutes", pokemonRoutes);
 
 app.get("/", (request, response) => {
-    console.log("hello world!");
+    response.json({
+        "message": "Hello World!"
+    });
 });
 
 app.get("about", (request, response) => {
@@ -58,3 +66,6 @@ app.post("/add-user", (request, response) => {
     });
 });
 
+//Exportt the app instance to server.js
+module.exports = {app};
+//module.exports = app ;
