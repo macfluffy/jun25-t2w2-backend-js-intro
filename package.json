@@ -9,7 +9,9 @@
     "dev": "node --watch src/server.js",
     "start:dev": "nodemon src/server.js",
     "start_prod": "node src/server.js",
-    "power_script": "node src/server.js && npm start"
+    "power_script": "node src/server.js && npm start",
+    "db:connect": "node utils/database.js",
+    "db:seed": "node scripts/seed.js"
   },
   "repository": {
     "type": "git",

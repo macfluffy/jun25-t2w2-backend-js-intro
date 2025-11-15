@@ -6,6 +6,9 @@ require("dotenv").config();
 const PORT = process.env.PORT || 3000;
 
 // Configure the server to listen to the specified port
-app.listen(PORT, () => {
-    console.log("Example Express server started on port: ", port);
-});
+connectDB().then(() => {
+    app.listen(PORT, () => {
+        console.log("Example Express server started on port: ", port);
+    });    
+})
+
